@@ -1,0 +1,50 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: idakhlao <idakhlao@student.42.fr>          +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2024/03/11 09:10:49 by idakhlao          #+#    #+#              #
+#    Updated: 2024/03/29 17:18:07 by idakhlao         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+NAME = so_long
+
+SRCS = src/prout.c src/map_check.c src/map_init.c src/flood_fill.c src/game_init.c
+OBJS = ${SRCS:.c=.o}
+CFLAGS = -Wall -Wextra -Werror
+MLX_FLAGS = -lXext -lX11
+PRINTF = ./printf/libftprintf.a
+LIBFT = ./libft/libft.a
+MINILIB = minilibx-linux/libmlx_Linux.a
+CC = cc
+RM = rm -f
+
+all : $(NAME) 
+
+.c.o:
+	cc $(CFLAGS) -c -o $@ $< 
+
+$(NAME): start $(OBJS)
+	$(CC) $(CFLAGS) $(MLX_FLAGS) $(OBJS) -o $(NAME) $(MINILIB) $(PRINTF) $(LIBFT)
+
+start :
+	make -C printf all
+	make -C libft all
+
+clean :
+	${RM} ${OBJS}
+	make -C printf clean
+	make -C libft clean
+
+fclean : clean
+	${RM} ${NAME}
+	make -C printf fclean
+	make -C libft fclean
+
+
+re : fclean all
+
+.PHONY = make clean fclean re
