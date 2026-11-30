@@ -1,0 +1,5 @@
+*.o
+*.a
+so_long
+.DS_Store
+.vscode/
